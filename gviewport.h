@@ -62,11 +62,13 @@ public:
     g_time getCurTime() const noexcept{return _cur_time_;};
     void setCurTime(const g_time& time) noexcept {_cur_time_=time;};
 
-//!    bool addGItem(AbstractGrItem * g_item);
-//!    bool removeGItem(AbstractGrItem * g_item);
+    bool addGItem(AbstractGrQtItem *g_item);
+    bool removeGItem(AbstractGrQtItem * g_item);
+    bool removeGItem(uint item_id);
 
-//!    bool addGConnection(AbstractGrConnection * g_conn);
-//!    bool removeGConnection(AbstractGrConnection *g_conn);
+    bool addGConnection(AbstractGrQtConnection * g_conn);
+    bool removeGConnection(AbstractGrQtConnection *g_conn);
+    bool removeGConnection(uint conn_id);
 
 
 
@@ -87,13 +89,13 @@ private:
     g_time _cur_time_;
     VertexModel * _vertices_;
 
-    QMap<uint,AbstractGrItem*> _items_;
-    QMap<uint,AbstractGrConnection*> _connections_;
+    QMap<uint,AbstractGrQtItem*> _items_;
+    QMap<uint,AbstractGrQtConnection*> _connections_;
 
-    using gr_item_iter = QMap<uint,AbstractGrItem*>::iterator ;
-    using gr_item_citer = QMap<uint,AbstractGrItem*>::const_iterator;
-    using gr_conn_iter = QMap<uint,AbstractGrConnection*>::iterator;
-    using gr_conn_citer = QMap<uint,AbstractGrConnection*>::const_iterator;
+    using gr_item_iter = QMap<uint,AbstractGrQtItem*>::iterator ;
+    using gr_item_citer = QMap<uint,AbstractGrQtItem*>::const_iterator;
+    using gr_conn_iter = QMap<uint,AbstractGrQtConnection*>::iterator;
+    using gr_conn_citer = QMap<uint,AbstractGrQtConnection*>::const_iterator;
 
     QList<GViewEdge*> _edges_;
     GViewEdge* _new_edge_;

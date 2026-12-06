@@ -1101,8 +1101,8 @@ GviewLangControl* GViewPort::getTranslationTool() const
 {
     return _translation_tool_;
 }
-/*
-bool GViewPort::addGItem(AbstractGrItem * g_item)
+
+bool GViewPort::addGItem(AbstractGrQtItem * g_item)
 {
     if(_items_.contains(g_item->getGrID()))
     {
@@ -1113,7 +1113,7 @@ bool GViewPort::addGItem(AbstractGrItem * g_item)
     return true;
 }
 
-bool GViewPort::removeGItem(AbstractGrItem * g_item)
+bool GViewPort::removeGItem(AbstractGrQtItem * g_item)
 {
     return removeGItem(g_item->getGrID());
 }
@@ -1130,7 +1130,7 @@ bool GViewPort::removeGItem(uint item_id)
     return true;
 }
 
-bool GViewPort::addGConnection(AbstractGrConnection * g_conn)
+bool GViewPort::addGConnection(AbstractGrQtConnection * g_conn)
 {
     if(_connections_.contains(g_conn->getGrID()))
     {
@@ -1141,7 +1141,7 @@ bool GViewPort::addGConnection(AbstractGrConnection * g_conn)
     return true;
 }
 
-bool GViewPort::removeGConnection(AbstractGrConnection *g_conn)
+bool GViewPort::removeGConnection(AbstractGrQtConnection *g_conn)
 {
     return removeGConnection(g_conn->getGrID());
 }
@@ -1156,7 +1156,7 @@ bool GViewPort::removeGConnection(uint conn_id)
     _connections_.remove(conn_id);
     return true;
 }
-
+/*
 void GViewPort::updateFromStructure(uint id, QStringView sender_model)
 {
     if(sender_model == getModelName())
