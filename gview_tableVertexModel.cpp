@@ -1,4 +1,5 @@
 #include "gview_tableVertexModel.h"
+#include "graphic_objects/templateItemData.h"
 
 VertexModel::VertexModel(QObject * tata):QAbstractTableModel(tata),
     SuperSFMDM("Vertex_Model"),
@@ -573,7 +574,7 @@ std::function<void (unsigned int, QStringView)> VertexModel::getCallbackFunction
 //________________________________________________________________________________________________________
 //!_____________________________Alternative model ________________________________________________________
 //________________________________________________________________________________________________________
-/*
+
 AltVertexModel::AltVertexModel(QObject* tata):QAbstractTableModel(tata),
     _model_flags_(VM_NoFlags),_dragged_row_(INACTIVE_PHANTOM_ROW),
     _phantom_row_(INACTIVE_PHANTOM_ROW)
@@ -584,6 +585,36 @@ AltVertexModel::AltVertexModel(QObject* tata):QAbstractTableModel(tata),
 AltVertexModel::~AltVertexModel()
 {
     //!Default?
+}
+
+int AltVertexModel::getActualSize() const
+{
+    int phantom_shift = _phantom_row_>=0?1:0;
+    if(_model_flags_&VM_Proxy_isActive)
+    {
+        return _proxy_map_.size()+phantom_shift;
+    }
+    return _vertices_map_.size()+phantom_shift;
+}
+
+QVariant AltVertexModel::getData(int row) const
+{
+    //!TODO: праверыць як высвятляць палі дадзеных
+    if(_model_flags_&VM_Proxy_isActive)
+    {
+        if(_proxy_map_.contains(row))
+        {
+            return _proxy_map_[row]->getDataFieldAt();
+        }
+    }
+    else
+    {
+        if(_vertices_map_.contains(row))
+        {
+            return _vertices_map_[row]->getDataFieldAt();
+        }
+    }
+    return QVariant();
 }
 
 QMap<int,AbstractGrQtItem*>& AltVertexModel::getActualMap()
@@ -708,7 +739,58 @@ QVariant AltVertexModel::headerData(int section, Qt::Orientation orientation, in
 
 QVariant AltVertexModel::data(const QModelIndex& index,int role) const
 {
-
+    if(!index.isValid())
+    {
+        return QVariant();
+    }
+    if(role==Qt::DisplayRole||role==Qt::EditRole)
+    {
+        if(index.row()>=getActualSize())
+        {
+            return QVariant();
+        }
+        if(_phantom_row_>=0)
+        {
+            if(_phantom_row_ == index.row()&&
+                    _phantom_row_ != _dragged_row_)
+            {
+                return QString("Drop here...");
+            }
+            else if(index.row()<_phantom_row_&&
+                    index.row()>=_dragged_row_)
+            {
+                return getData(index.row()+1);
+            }
+            else if(index.row()>_phantom_row_&&
+                    index.row()<=_dragged_row_)
+            {
+                return getData(index.row()-1);
+            }
+        }
+        return getData(index.row());
+    }
+    else if(role ==  Qt::BackgroundRole)
+    {
+        if(_phantom_row_>=0)
+        {
+        if(_phantom_row_==index.row())
+        {
+            return QColor(179,237,235);
+        }
+        else if(index.row()<_phantom_row_&&
+                index.row()>=_dragged_row_)
+        {
+            return QColor(248,255,182);
+        }
+        else if(index.row()>_phantom_row_&&
+                index.row()<=_dragged_row_)
+        {
+            return QColor(248,255,182);
+        }
+        }
+        return QVariant();
+    }
+    return QVariant();
 }
 
 Qt::ItemFlags AltVertexModel::flags(const QModelIndex& index) const
@@ -725,4 +807,45 @@ int AltVertexModel::columnCount(const QModelIndex& parent) const
 {
 
 }
-*/
+
+bool AltVertexModel::setData(const QModelIndex& index, const QVariant& value, int role)
+{
+
+}
+
+QStringList AltVertexModel::mimeTypes() const
+{
+
+}
+QMimeData* AltVertexModel::mimeData(const QModelIndexList& indexes) const
+{
+
+}
+bool AltVertexModel::dropMimeData(const QMimeData* data, Qt::DropAction action,
+                  int row, int column, const QModelIndex& parent)
+{
+
+}
+Qt::DropActions AltVertexModel::supportedDropActions() const
+{
+
+}
+Qt::DropActions AltVertexModel::supportedDragActions() const
+{
+
+}
+
+bool AltVertexModel::moveRows(const QModelIndex& sourceParent,
+              int sourceRow, int count, const
+              QModelIndex& destParent, int destChild)
+{
+
+}
+bool AltVertexModel::insertRows(int row, int count, const QModelIndex& parent)
+{
+
+}
+bool AltVertexModel::removeRows(int row, int count, const QModelIndex& parent)
+{
+
+}

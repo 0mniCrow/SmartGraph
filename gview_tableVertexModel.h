@@ -11,7 +11,7 @@
 #include <graphic_objects/abstractgrqtitem.h>
 
 typedef QList<vert_map*> nest_vert_map;
-/*
+
 class AltVertexModel:public QAbstractTableModel
 {
     Q_OBJECT
@@ -24,7 +24,9 @@ private:
     int                 _phantom_row_;
 
     QMap<int,AbstractGrQtItem*>& getActualMap();
+    QVariant getData(int row) const;
     const QMap<int,AbstractGrQtItem*>& getActualCMap() const;
+    int getActualSize() const;
     void switchDependencies();              //Выклікаць, калі даведнік зьмяняецца
     bool isRowValid(int row) const;
     bool uploadData(int row, int column, const QVariant& val);
@@ -62,7 +64,7 @@ public:
     bool insertRows(int row, int count, const QModelIndex& parent) override;
     bool removeRows(int row, int count, const QModelIndex& parent) override;
 };
-*/
+
 class VertexModel:public QAbstractTableModel, public SuperSFMDM
 {
     Q_OBJECT

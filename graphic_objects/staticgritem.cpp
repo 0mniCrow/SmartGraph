@@ -293,3 +293,29 @@ QStringView StaticGrItem::getObjectName() const
     return _object_name_;
 }
 
+int StaticGrItem::getDataFieldsCount() const
+{
+    return getGrDataFieldCount();
+}
+QVariant StaticGrItem::getDataFieldAt(int num) const
+{
+    if(num)
+    {
+        return QVariant();
+    }
+    return QVariant(getGrDataFieldAt(num));
+}
+void StaticGrItem::setDataFieldAt(int num, const QVariant& val)
+{
+    if(num)
+    {
+        return;
+    }
+
+    const char* val_type_name = val.typeName();
+    if(val_type_name && !(std::strcmp(val_type_name,"QString")))
+    {
+        QStringItemData::setGrData(val.toString(),DC_External);
+    }
+    return;
+}

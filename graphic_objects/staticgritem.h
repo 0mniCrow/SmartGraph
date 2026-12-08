@@ -52,6 +52,9 @@ public:
     virtual void setGrData(const item_data_type& data, dataChangeType gr_type)override;
     virtual char grObjectType() const noexcept override;
     virtual QStringView getObjectName() const override;
+    virtual int getDataFieldsCount() const override;
+    virtual QVariant getDataFieldAt(int num) const override;
+    virtual void setDataFieldAt(int num, const QVariant& val) override;
 };
 
 #endif // STATICGRITEM_H
